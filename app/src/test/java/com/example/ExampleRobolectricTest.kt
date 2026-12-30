@@ -119,7 +119,7 @@ class ExampleRobolectricTest {
         val before = reportDir.listFiles()?.map { it.name }?.toSet() ?: emptySet()
         val pdfFile = BatteryPdfReportGenerator.generateDailyReport(context, records, sessions, report, telemetry)
         assertNull(pdfFile)
-        assertEquals(before, reportDir.listFiles()?.map { it.name }?.toSet() ?: emptySet())
+        assertEquals(before, reportDir.listFiles()?.map { it.name }?.toSet() ?: emptySet<String>())
     }
 
     @Test
